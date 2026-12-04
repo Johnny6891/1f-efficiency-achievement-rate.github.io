@@ -1,98 +1,33 @@
-📊 Team Efficiency Portal | 生產一組效率日誌入口
-一個結合溫暖莫迪蘭色系與現代毛玻璃特效（Glassmorphism）的團隊數據儀表板入口。不僅提供高質感的視覺體驗，更透過微互動設計提升使用者操作樂趣。
+# 生產一組效率入口｜已移至生產工作流
 
-📖 專案簡介
-本專案旨在為團隊（如「生產一組」）提供一個美觀且統一的數據存取入口。解決了 Google Apps Script Web App 連結分散、介面陽春的問題。透過此靜態頁面，成員可以快速存取後端的「效率日誌圖表」與「未達成資料檢視」，同時享受流暢的視覺回饋。
+**現行網站：[1F 效率統計](https://workflow.j.standtools.com/efficiency/1f)**
 
-✨ 主要功能 (Features)
-🎨 極致 UI/UX 設計
-毛玻璃擬態 (Glassmorphism)：運用 backdrop-filter: blur(12px) 與半透明背景，打造具備層次感的卡片介面。
+生產一組的效率日誌圖表與未達成資料檢視，已由生產工作流系統接手。本儲存庫保留舊入口的搬遷頁與歷史程式，讓原有書籤能帶到新站；現行效率統計的程式與資料由生產工作流系統維護。
 
-溫暖莫迪蘭配色：使用 CSS 變數管理「奶茶色」、「乾燥玫瑰」與「暖灰」漸層，視覺柔和不刺眼。
+## 網站與目前用途
 
-流體背景動畫：CSS Keyframes (gradientMove) 與漂浮的圓形色塊 (blob)，讓背景不再單調，充滿生命力。
+| 網址 | 用途 |
+|---|---|
+| [新的 1F 效率統計](https://workflow.j.standtools.com/efficiency/1f) | 現行使用入口；未指定月份時，依台北時間預設顯示當月，可在新站切換月份 |
+| [舊 GitHub Pages 入口](https://johnny6891.github.io/1f-efficiency-achievement-rate.github.io/) | 顯示搬遷提示，5 秒後自動轉至新站，並保留可直接點選的連結 |
 
-響應式設計：針對手機端 (max-width: 480px) 自動調整字體與卡片間距。
+新站依生產工作流既有存取規則開放。舊網址不傳遞原有查詢參數，避免把長期入口固定在某個月份；停用 JavaScript 時，仍可點選搬遷頁的連結。
 
-⚡ 前端互動邏輯
-打字機標題特效：頁面載入時，標題文字會以打字機效果逐字出現，吸引注意力。
+## 保留哪些檔案？
 
-智慧分頁標題 (Smart Title)：當使用者切換分頁（離開頁面）時，標題會自動變更為 ( ˘•ω•˘ ) 等你回來...，增加趣味性與召回率。
+| 檔案 | 用途與狀態 |
+|---|---|
+| [index.html](index.html) | 現行搬遷頁與自動轉址；不載入舊資料程式、不讀取 GAS |
+| [script.js](script.js) | 保留舊入口的互動與 GAS 資料讀取程式，現行首頁不再載入 |
+| [style.css](style.css) | 保留舊入口樣式，現行搬遷頁使用自己的內嵌樣式 |
+| [原 README](docs/README_ORIGINAL.md) | 保留舊版用途、視覺設計、設定及當時規劃，供歷史查閱 |
 
-瀑布流進場：卡片元件依序延遲載入 (animation-delay)，營造流暢的視覺動線。
+舊版完整 HTML 與修改歷史可從本儲存庫的 Git 紀錄查閱。舊 GAS 程式、試算表與觸發條件不由這次入口更新變更或停用。
 
-🛠️ 技術架構 (Tech Stack)
-Core: HTML5, Vanilla JavaScript (ES6+)
+## 維護與發布
 
-Styling: CSS3 (Variables, Flexbox, Animations, Media Queries)
+GitHub Pages 目前由 `main` 分支根目錄發布。此頁為單一靜態 HTML，無需安裝套件或執行建置。
 
-Integration: Google Apps Script (Web Apps) 連結整合
+修改後需檢查搬遷提示、手動連結、5 秒自動轉址，以及停用 JavaScript 時仍可前往新站。正式更新前先確認目標網址，並等待 Pages 發布完成後驗證舊網址。
 
-⚙️ 安裝與設定 (Configuration)
-本專案為靜態網頁，可直接部署於 GitHub Pages、Netlify，或嵌入至 Google Sites / GAS HTML Service 中。在使用前，請務必修改以下關鍵配置：
-
-1. 設定連結端點 (index.html)
-請找到 index.html 中的 <a> 標籤，將 href 替換為您實際部署的 Google Apps Script Web App 網址。
-
-HTML
-
-<a href="您的_GAS_WEB_APP_URL_1" class="glass-card">
-    <h2>效率日誌圖表</h2>
-</a>
-
-<a href="您的_GAS_WEB_APP_URL_2" class="glass-card">
-    <h2>未達成資料檢視</h2>
-</a>
-2. 客製化標題文字 (script.js)
-若要更改團隊名稱或標題，請修改 JS 檔案中的配置變數。
-
-JavaScript
-
-// script.js 第 7 行
-const textToType = "您的團隊名稱"; // 例如：行銷二組 - 戰情室
-3. 調整主題配色 (style.css)
-若需更換品牌色系，只需修改 CSS 檔頭的 :root 變數即可全站套用。
-
-CSS
-
-:root {
-    --bg-gradient-start: #E0C9A6; /* 修改這裡 */
-    --bg-gradient-mid: #D4A5A5;   /* 修改這裡 */
-    /* ... */
-}
-🚀 部署指南
-方法 A：GitHub Pages (推薦)
-將本專案上傳至 GitHub Repository。
-
-進入 Settings -> Pages。
-
-Source 選擇 main branch 即可取得公開網址。
-
-方法 B：作為 GAS 首頁
-若希望此頁面本身也是一個 GAS Web App：
-
-將 index.html 內容貼入 GAS 的 index.html。
-
-將 style.css 的內容用 <style>...</style> 包裹放入 HTML <head>。
-
-將 script.js 的內容用 <script>...</script> 包裹放入 HTML <body> 底部。
-
-建立 doGet 函式並回傳此 HTML。
-
-📦 使用方式
-開啟網頁，欣賞打字機開場動畫。
-
-點擊卡片：
-
-📊 效率日誌圖表：跳轉至數據視覺化儀表板。
-
-📉 未達成資料檢視：跳轉至異常數據清單。
-
-試著切換分頁：觀察瀏覽器標籤頁上的標題變化。
-
-🗺️ 未來規劃 (Roadmap)
-[ ] 深色模式 (Dark Mode)：根據系統偏好自動切換深色玻璃特效。
-
-[ ] 動態數據預覽：透過 API (fetch) 直接在卡片上顯示簡易數據（如：今日達成率 85%）。
-
-[ ] 使用者驗證：加入簡單的密碼鎖定功能，保護內部連結。
+本儲存庫目前保留維護，不在本次更新中封存。後續是否封存另行確認；不要將原 README 的舊平台設定或待辦當成現行開發計畫。
